@@ -1,136 +1,104 @@
-# WMS-Inventory-Analysis-Proj
-SQL-based Warehouse Management System project demonstrating DB2 inventory analysis, cycle counting, inventory variance reporting, and Power BI dashboard development.
+# Warehouse Management System (WMS) — Inventory Analysis
 
-# Warehouse Management System (WMS) – Inventory Analysis
+A hands-on warehouse analytics portfolio project using **IBM DB2 for i, SQL, and Microsoft Power BI** to investigate inventory accuracy, quantify stock discrepancies, analyze warehouse locations, and model cycle-count task management.
 
-## Project Overview
+> **Project type:** Simulated warehouse environment for learning and portfolio demonstration. This is not a production WMS or a live DHL system.
 
-This project demonstrates the use of SQL and IBM DB2 to analyze warehouse inventory data and support warehouse management operations.
+## Project at a glance
 
-The project uses a simulated warehouse inventory database to identify inventory discrepancies, calculate stock variances, summarize inventory by aisle, and develop cycle counting capabilities.
-
-The objective is to demonstrate practical database and analytical skills relevant to Warehouse Management Systems (WMS) and Operations Systems Analyst roles.
-
-## Technologies Used
-
-- IBM DB2 for i
-- IBM i Access Client Solutions (ACS)
-- IBM i 5250 Terminal
-- SQL
-- Microsoft Power BI (planned dashboard development)
-- GitHub
-
-## Database Information
-
-**Database Schema:** `LILLOON891`
-
-**Primary Table:** `INVENTORY`
-
-The inventory table includes:
-
-| Column | Description |
+| Area | Demonstration |
 |---|---|
-| ITEM_ID | Unique inventory item identifier |
-| ITEM_NAME | Item description |
-| LOCATION | Warehouse storage location |
-| SYSTEM_QTY | Quantity recorded in the system |
-| PHYSICAL_QTY | Physically counted quantity |
+| Database | IBM DB2 for i on PUB400 |
+| SQL environment | IBM i Access Client Solutions (ACS) |
+| Analysis | Inventory review, shortage/overage variance, aggregates, location and aisle reporting |
+| Operations concept | Cycle-count task header and detail tables |
+| Visualization | Power BI dashboard — planned/in progress |
+| Repository | SQL scripts and project documentation |
 
-## SQL Skills Demonstrated
+## Business problem
 
-### 1. Inventory Analysis
-- SELECT statements
-- WHERE filtering
-- Comparison operators
-- Inventory overage identification
-- Inventory shortage identification
+Warehouse teams need reliable inventory records to support replenishment, picking, slotting, and operational decisions. Differences between system quantities and physical counts can create service issues and extra work.
 
-### 2. Inventory Variance Reporting
-- Calculated columns
-- Column aliases
-- ORDER BY
-- ASC and DESC sorting
-- FETCH FIRST
+This project uses a simulated inventory dataset to demonstrate how an analyst can turn raw inventory records into actionable exception reporting.
 
-### 3. Aggregate Functions
-- COUNT()
-- SUM()
-- AVG()
-- MAX()
+## Key analysis results
 
-### 4. Warehouse Location Reporting
-- GROUP BY
-- SUBSTR()
-- Inventory summaries by aisle
-- Inventory summaries by location
+The current sample contains 15 inventory records.
 
-### 5. Conditional Reporting
-- CASE expressions
-- WHEN and THEN
-- ELSE
-- Automated aisle status classification
-
-## Inventory Analysis Results
-
-Using the simulated inventory dataset:
-
-| Metric | Result |
+| Measure | Result |
 |---|---:|
-| Total inventory records | 15 |
-| Accurate inventory records | 6 |
+| Inventory records reviewed | 15 |
+| Accurate records | 6 |
 | Shortage records | 6 |
 | Overage records | 3 |
-| Total units short | 19 |
-| Total units over | 12 |
-| Inventory accuracy | 40% |
+| Units short | 19 |
+| Units over | 12 |
+| Record-level accuracy | 40% |
 
-**Inventory variance calculation:**
+**Accuracy definition:** accurate records divided by total records reviewed. This is a record-count accuracy measure, not unit-level accuracy.
 
-Physical Quantity - System Quantity
+**Variance formula:** `PHYSICAL_QTY - SYSTEM_QTY`
 
-- Negative result = Shortage
-- Positive result = Overage
-- Zero = Accurate
+- Negative variance = shortage
+- Positive variance = overage
+- Zero variance = accurate
 
-## Cycle Count Management
+## Technical skills demonstrated
 
-A cycle count management feature is currently being developed.
+- SQL filtering with `WHERE` and comparison operators
+- Calculated fields and aliases
+- Sorting with `ORDER BY` and limiting results with `FETCH FIRST`
+- Aggregations using `COUNT`, `SUM`, and `AVG`
+- Grouped reporting with `GROUP BY`
+- Warehouse aisle parsing with `SUBSTR`
+- Conditional classification with `CASE`
+- Relational table design concepts, primary keys, and foreign keys
 
-Planned capabilities include:
+## Repository structure
 
-- Creating cycle count tasks by aisle or individual location
-- Assigning tasks to employees
-- Tracking task status
-- Recording physical inventory counts
-- Calculating inventory discrepancies
+```text
+WMS-Inventory-Analysis-Proj/
+├── SQL/
+│   ├── 01_Inventory_Review.sql
+│   ├── 02_Inventory_Variance.sql
+│   ├── 03_Inventory_Aggregates.sql
+│   ├── 04_Location_Analysis.sql
+│   ├── 05_Aisle_Reporting.sql
+│   └── 06_Cycle_Count_Tasks.sql
+├── Documentation/
+│   └── Project_Architecture.md
+└── README.md
+```
 
-## Power BI Dashboard
+## Architecture
 
-A Power BI dashboard is planned to visualize:
+See [Project Architecture](Documentation/Project_Architecture.md) for the workflow diagram and data-flow explanation.
 
-- Inventory accuracy
-- Shortage and overage quantities
-- Inventory discrepancies
-- Aisle-level inventory variance
-- Cycle count performance
+## How to explore the SQL
 
-## Project Goals
+1. Review the inventory table structure and sample data assumptions.
+2. Run the scripts in numerical order in a compatible IBM DB2 for i environment.
+3. Compare the output with the documented sample results.
+4. Review the cycle-count table design separately; it creates task header and detail tables and assumes the referenced inventory table exists.
 
-This project is intended to demonstrate practical skills in:
+**Environment note:** The scripts reference schema `LILLOON891`, which was used in the PUB400 learning environment. Change the schema qualifier if running elsewhere. The cycle-count script creates tables and should only be run once unless the tables have been removed.
 
-- SQL database querying
-- Warehouse inventory analysis
-- Data aggregation and reporting
-- Inventory discrepancy investigation
-- Warehouse task management concepts
-- Operational reporting and data visualization
+## Project status
 
-## Project Status
-
-**Current status:** SQL inventory analysis completed; cycle count management and Power BI dashboard development in progress.
+- [x] Core inventory review and variance SQL
+- [x] Aggregate and location reporting SQL
+- [x] Aisle-level reporting
+- [x] Initial cycle-count task table design
+- [x] Architecture documentation
+- [ ] Validate cycle-count task workflow with sample task records
+- [ ] Build and document Power BI dashboard
+- [ ] Add dashboard screenshots and findings
 
 ## Author
 
-Terrance Sutton
+**Terrance Sutton**  
+Portfolio focus: Warehouse Management Systems (WMS), inventory analysis, SQL reporting, and operations systems analysis.
 
-**Professional Focus:** Warehouse Management Systems, SQL, Inventory Analysis, and Operations Systems Analysis.
+---
+
+*All inventory data in this repository is simulated and intended for educational and portfolio use.*
