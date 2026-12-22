@@ -1,6 +1,8 @@
 # Warehouse Management System (WMS) — Inventory Analysis
 
-A hands-on warehouse analytics portfolio project using **IBM DB2 for i, SQL, and Microsoft Power BI** to investigate inventory accuracy, quantify stock discrepancies, analyze warehouse locations, and model cycle-count task management.
+A supporting technical portfolio project demonstrating **SQL, relational database concepts, operational data analysis, and reporting** through a simulated warehouse inventory scenario.
+
+This project is part of a broader technology portfolio with a primary career direction in **cybersecurity and SOC analysis**. It is included to demonstrate transferable technical skills: working with structured data, investigating exceptions, validating records, and communicating findings.
 
 > **Project type:** Simulated warehouse environment for learning and portfolio demonstration. This is not a production WMS or a live DHL system.
 
@@ -19,7 +21,7 @@ A hands-on warehouse analytics portfolio project using **IBM DB2 for i, SQL, and
 
 Warehouse teams need reliable inventory records to support replenishment, picking, slotting, and operational decisions. Differences between system quantities and physical counts can create service issues and extra work.
 
-This project uses a simulated inventory dataset to demonstrate how an analyst can turn raw inventory records into actionable exception reporting.
+This project uses a simulated inventory dataset to demonstrate how an analyst can query structured data, identify exceptions, quantify discrepancies, and present findings that support operational decisions.
 
 ## Key analysis results
 
@@ -53,6 +55,19 @@ The current sample contains 15 inventory records.
 - Warehouse aisle parsing with `SUBSTR`
 - Conditional classification with `CASE`
 - Relational table design concepts, primary keys, and foreign keys
+- Translating query results into operational findings
+
+## Why this project is in a cybersecurity portfolio
+
+Although this is an inventory analytics project rather than a security operations lab, it demonstrates foundational skills that are useful across IT and security work:
+
+- Querying and interpreting structured data
+- Recognizing unusual values and exceptions
+- Applying consistent rules to classify records
+- Understanding relational databases and data integrity
+- Documenting a technical workflow clearly
+
+It does **not** demonstrate SIEM monitoring, threat hunting, incident response, or security alert investigation. Those capabilities should be demonstrated in separate cybersecurity-focused labs and projects.
 
 ## Repository structure
 
@@ -97,7 +112,8 @@ See [Project Architecture](Documentation/Project_Architecture.md) for the workfl
 ## Author
 
 **Terrance Sutton**  
-Portfolio focus: Warehouse Management Systems (WMS), inventory analysis, SQL reporting, and operations systems analysis.
+Career direction: Cybersecurity / SOC Analyst  
+Supporting technical project: SQL, database fundamentals, and operational data analysis
 
 ---
 
