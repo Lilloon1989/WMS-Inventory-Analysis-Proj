@@ -1,0 +1,32 @@
+-- WMS Inventory Analysis
+-- File: 06_Cycle_Count_Tasks.sql
+-- Purpose: Create and manage warehouse cycle count tasks.
+
+-- TABLE 1: Cycle Count Task Header
+-- Stores the overall task information.
+
+CREATE TABLE LILLOON891.CYCLE_COUNT_TASKS (
+    TASK_ID INTEGER NOT NULL,
+    TASK_SCOPE VARCHAR(10) NOT NULL,
+    AISLE CHAR(2),
+    LOCATION VARCHAR(10),
+    ASSIGNED_TO VARCHAR(50),
+    TASK_STATUS VARCHAR(15) NOT NULL,
+    CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (TASK_ID)
+);
+
+-- TABLE 2: Cycle Count Task Details
+-- Stores the individual inventory items assigned to each task.
+
+CREATE TABLE LILLOON891.CYCLE_COUNT_DETAILS (
+    TASK_ID INTEGER NOT NULL,
+    ITEM_ID INTEGER NOT NULL,
+    EXPECTED_QTY INTEGER NOT NULL,
+    COUNTED_QTY INTEGER,
+    PRIMARY KEY (TASK_ID, ITEM_ID),
+    FOREIGN KEY (TASK_ID)
+        REFERENCES LILLOON891.CYCLE_COUNT_TASKS (TASK_ID),
+    FOREIGN KEY (ITEM_ID)
+        REFERENCES LILLOON891.INVENTORY (ITEM_ID)
+);
