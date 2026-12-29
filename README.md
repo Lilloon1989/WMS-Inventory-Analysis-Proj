@@ -81,13 +81,18 @@ WMS-Inventory-Analysis-Proj/
 │   ├── 05_Aisle_Reporting.sql
 │   └── 06_Cycle_Count_Tasks.sql
 ├── Documentation/
-│   └── Project_Architecture.md
+│   ├── Project_Architecture.md
+│   └── SQL_Fundamentals_Lesson_01.md
 └── README.md
 ```
 
 ## Architecture
 
 See [Project Architecture](Documentation/Project_Architecture.md) for the workflow diagram and data-flow explanation.
+
+## SQL learning guide
+
+Start with [SQL Fundamentals — Lesson 01](Documentation/SQL_Fundamentals_Lesson_01.md), a beginner-friendly introduction to SELECT, WHERE, ORDER BY, and inventory variance using this project's DB2 for i table and field names.
 
 ## How to explore the SQL
 
