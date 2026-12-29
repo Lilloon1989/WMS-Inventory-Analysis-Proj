@@ -94,6 +94,8 @@ See [Project Architecture](Documentation/Project_Architecture.md) for the workfl
 
 Start with [SQL Fundamentals — Lesson 01](Documentation/SQL_Fundamentals_Lesson_01.md), a beginner-friendly introduction to SELECT, WHERE, ORDER BY, and inventory variance using this project's DB2 for i table and field names.
 
+Continue with [SQL Fundamentals — Lesson 02](Documentation/SQL_Fundamentals_Lesson_02.md) to practice AND, OR, LIKE, IN, and combining filter conditions.
+
 ## How to explore the SQL
 
 1. Review the inventory table structure and sample data assumptions.
